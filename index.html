@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORVEN | منصة الأنظمة الذكية للمطاعم والكافيهات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- تأثير سحابي كحلي ناعم في الخلفية -->
+  <div class="cloud-bg" aria-hidden="true">
+    <span class="cloud cloud-1"></span>
+    <span class="cloud cloud-2"></span>
+    <span class="cloud cloud-3"></span>
+  </div>
+
+  <div class="shell">
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="mark">✦</div>
+        <h1>ORVEN</h1>
+        <small>منصة الأنظمة الذكية</small>
+      </div>
+
+      <nav class="nav">
+        <a class="active" data-page="home"><span class="ico">⌂</span>الرئيسية</a>
+        <a data-page="roles"><span class="ico">◈</span>الأدوار والصلاحيات</a>
+        <a data-page="live-demo"><span class="ico">◫</span>المؤقت والـ QR</a>
+        <a data-page="loyalty"><span class="ico">❖</span>نقاط الولاء</a>
+        <a data-page="packages"><span class="ico">◩</span>الباقات</a>
+        <a data-page="contact"><span class="ico">✉</span>طلب تجربة</a>
+      </nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+      <header class="top">
+        <div class="crumb">ORVEN / الرئيسية</div>
+        <h2 id="pageTitle">الرئيسية</h2>
+        <div class="paragraph-group">
+          <p>
+            منصة سحابية بنظام الاشتراكات للمطاعم والكافيهات، يمتلك فيها مالك المنصة إدارة النظام ويتولى صاحب المطعم اشتراكه وصلاحيات الكاشير والمطبخ.
+          </p>
+        </div>
+      </header>
+
+      <!-- قسم الرئيسية -->
+      <section class="section show" id="home">
+        <div class="stats">
+          <div class="stat">
+            <label>الطلبات اليومية</label>
+            <strong>مباشر</strong>
+          </div>
+          <div class="stat">
+            <label>مؤقت الانتظار</label>
+            <strong>ثواني / دقائق</strong>
+          </div>
+          <div class="stat">
+            <label>كرت الولاء</label>
+            <strong>QR متجدد</strong>
+          </div>
+          <div class="stat">
+            <label>تطبيق للزبون</label>
+            <strong>غير مطلوب</strong>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>فكرة المنصة باختصار</h3>
+          <div class="paragraph-group">
+            <p>
+              يصدر الكاشير الفاتورة ويحدد وقت الانتظار، ويؤكد المطبخ جاهزية الطلب ليصل التنبيه للزبون مع كرت ولاء QR يتغير رقمه تلقائياً مع كل فاتورة جديدة.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-accent" onclick="showPage('live-demo')">ابدأ تجربة المؤقت والـ QR</button>
+            <button class="btn btn-gray" onclick="showPage('roles')">استعرض تسلسل الأدوار</button>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="feature">
+            <div class="big">01</div>
+            <h3>متابعة الطلب والمؤقت</h3>
+            <p>عرض وقت الانتظار للزبون وتنبيه صوتي عند الجاهزية أو انتهاء المؤقت.</p>
+          </div>
+          <div class="feature">
+            <div class="big">02</div>
+            <h3>كرت الولاء QR</h3>
+            <p>رمز QR يتجدد تلقائياً مع رقم كل فاتورة لمنع تكرار احتساب الفاتورة نفسها.</p>
+          </div>
+          <div class="feature">
+            <div class="big">03</div>
+            <h3>إدارة الاشتراكات</h3>
+            <p>منصة متعددة المطاعم بصلاحيات واضحة لصاحب المطعم والكاشير والمطبخ.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم الأدوار والصلاحيات -->
+      <section class="section" id="roles">
+        <div class="panel">
+          <h3>تسلسل الصلاحيات والتشغيل</h3>
+          <div class="paragraph-group">
+            <p>
+              كل دور له مسؤولية محددة لضمان وضوح الإدارة وسرعة خدمة العملاء داخل المطعم أو الكافيه.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid3">
+          <div class="feature">
+            <div class="big">المالك</div>
+            <h3>صاحب منصة ORVEN</h3>
+            <p>تطوير المنصة وإدارتها، ومنح وتجديد أو إيقاف اشتراكات المطاعم والكافيهات.</p>
+          </div>
+          <div class="feature">
+            <div class="big">المدير</div>
+            <h3>صاحب المطعم</h3>
+            <p>إدارة اشتراك المنشأة، إعداد النقاط والمكافآت، ومنح الصلاحيات للكاشير والمطبخ.</p>
+          </div>
+          <div class="feature">
+            <div class="big">التشغيل</div>
+            <h3>الكاشير والمطبخ</h3>
+            <p>يصدر الكاشير الفاتورة ومدة الانتظار، ويؤكد المطبخ جاهزية الطلب للزبون.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم تجربة المؤقت والـ QR -->
+      <section class="section" id="live-demo">
+        <div class="grid2">
+          <!-- تحكم الكاشير والمطبخ -->
+          <div class="panel">
+            <h3>تحكم الكاشير والمطبخ</h3>
+            <div class="paragraph-group">
+              <p>أدخل رقم الفاتورة ومدة الانتظار، ثم اضغط إصدار لتحديث كرت QR والبدء بالمؤقت.</p>
+            </div>
+
+            <label class="formlabel">رقم الفاتورة</label>
+            <input type="text" id="invoice-input" value="101" class="center-input" />
+
+            <label class="formlabel">مدة المؤقت</label>
+            <div class="formrow">
+              <input type="number" id="duration-input" value="20" min="1" max="3600" class="center-input" />
+              <select id="unit-select" class="center-input">
+                <option value="sec" selected>ثواني (للتجربة)</option>
+                <option value="min">دقائق</option>
+              </select>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-accent" onclick="issueInvoice()">إصدار فاتورة وتحديث QR</button>
+            </div>
+
+            <div class="sub-box">
+              <div class="muted">تأكيد المطبخ / الطباخ</div>
+              <div class="btn-row">
+                <button class="btn btn-gray" onclick="setKitchenPreparing()">جاري التحضير</button>
+                <button class="btn btn-accent" onclick="confirmOrderReady()">الطلب جاهز (تنبيه)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- واجهة الزبون -->
+          <div class="panel">
+            <h3>واجهة الزبون</h3>
+            <div class="paragraph-group">
+              <p>الفاتورة الحالية: <strong id="customer-invoice">#101</strong></p>
+            </div>
+
+            <div id="order-badge" class="badge">جاري التحضير</div>
+
+            <div class="sub-box">
+              <div class="muted">مؤقت الانتظار</div>
+              <div id="timer-display" class="timer-num">00:20</div>
+              <div id="alert-status" class="muted">يصدر تنبيه صوتي عند الجاهزية أو انتهاء الوقت.</div>
+            </div>
+
+            <div class="sub-box">
+              <div class="muted">كرت الولاء (QR Code متجدد مع كل فاتورة)</div>
+              <div id="qr-box" class="qr-box"></div>
+              <div id="qr-caption" class="muted">كود الفاتورة #101</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم نقاط الولاء -->
+      <section class="section" id="loyalty">
+        <div class="panel">
+          <h3>نظام النقاط والمكافآت</h3>
+          <div class="paragraph-group">
+            <p>
+              يتم تسجيل الفاتورة مرة واحدة لمنع التكرار، وعند اكتمال النقاط يستحق العميل مكافأته التي يحددها المطعم.
+            </p>
+          </div>
+
+          <div class="sub-box">
+            <div class="muted">رصيد النقاط التجريبي</div>
+            <div id="points-text" class="timer-num">15 / 17 نقطة</div>
+            <div class="progress"><span id="points-bar"></span></div>
+            <p id="reward-text" class="muted">باقي نقطتان للحصول على المكافأة.</p>
+            <button class="btn btn-accent" onclick="addVisitPoint()">+ إضافة نقطة من الفاتورة الحالية</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم الباقات -->
+      <section class="section" id="packages">
+        <div class="grid3">
+          <div class="feature">
+            <div class="big">الأساسية</div>
+            <h3>متابعة الطلبات والمؤقت</h3>
+            <p>ربط الفاتورة بمؤقت الانتظار وتأكيد الجاهزية من المطبخ مع لوحة تحكم للمطعم.</p>
+          </div>
+          <div class="feature featured-card">
+            <div class="big">المتقدمة</div>
+            <h3>الطلبات + كرت الولاء QR</h3>
+            <p>تشمل متابعة الطلبات ونظام النقاط والمكافآت مع منع تكرار احتساب الفاتورة.</p>
+          </div>
+          <div class="feature">
+            <div class="big">الشاملة</div>
+            <h3>إدارة فريق وعروض</h3>
+            <p>تعدد صلاحيات الموظفين وتقارير أوسع وعروض مرتبطة بسجل الزيارات.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- قسم طلب تجربة -->
+      <section class="section" id="contact">
+        <div class="panel">
+          <h3>احجز جلسة عرض وتجربة</h3>
+          <div class="paragraph-group">
+            <p>
+              سجّل اسم المطعم أو الكافيه ورقم التواصل لتجربة ORVEN عملياً.
+            </p>
+          </div>
+
+          <form id="lead-form" class="lead-form" onsubmit="submitLeadForm(event)">
+            <input type="text" id="place-name" placeholder="اسم المطعم أو الكافيه" class="center-input" required />
+            <input type="text" id="phone-num" placeholder="رقم التواصل" class="center-input" required />
+            <button type="submit" class="btn btn-accent">تأكيد طلب التجربة</button>
+            <div id="form-msg" class="form-msg"></div>
+          </form>
+        </div>
+      </section>
+
+      <footer class="footer">
+        ORVEN © 2026 — منصة الأنظمة الذكية للمطاعم والكافيهات
+      </footer>
+    </main>
+  </div>
+
+  
+  <script src="script.js"></script>
+</body>
+</html>
