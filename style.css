@@ -87,7 +87,7 @@ body {
 }
 
 .brand-box {
-  display: flex;
+  /*display: flex;*/
   flex-direction: column;
   align-items: center;
   gap: 6px;
