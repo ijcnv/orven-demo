@@ -52,7 +52,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3) تنبيه صوتي (Chime) باستخدام Web Audio API
+  // 3) نموذج تسجيل دخول صاحب المطعم
+  const ownerLoginForm = document.getElementById("ownerLoginForm");
+  const loginUsernameInput = document.getElementById("loginUsernameInput");
+  const loginPasswordInput = document.getElementById("loginPasswordInput");
+  const loginFeedback = document.getElementById("loginFeedback");
+
+  if (ownerLoginForm) {
+    ownerLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const username = (loginUsernameInput.value || "").trim();
+      const password = (loginPasswordInput.value || "").trim();
+      if (!username || !password) return;
+
+      loginFeedback.textContent = `مرحباً (${username})، جاري التحقق من بيانات اشتراك المطعم...`;
+      loginPasswordInput.value = "";
+    });
+  }
+
+  // 4) تنبيه صوتي (Chime) باستخدام Web Audio API
   function playChime() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -80,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 4) مولد رمز QR محلي على Canvas بألوان الهوية الدافئة
+  // 5) مولد رمز QR محلي على Canvas بألوان الهوية الدافئة
   const qrCanvas = document.getElementById("qrCanvas");
   const orderCodeText = document.getElementById("orderCodeText");
 
@@ -95,7 +113,6 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.fillStyle = "#D5C4AE";
     ctx.fillRect(0, 0, size, size);
 
-    // رسم مربعات التحديد الثلاثة في الزوايا
     function drawFinder(r, c) {
       for (let dr = 0; dr < 7; dr++) {
         for (let dc = 0; dc < 7; dc++) {
@@ -111,7 +128,6 @@ document.addEventListener("DOMContentLoaded", () => {
     drawFinder(0, cells - 7);
     drawFinder(cells - 7, 0);
 
-    // نمط بيانات مبني على نص الطلب
     let hash = 2166136261;
     for (let i = 0; i < payloadText.length; i++) {
       hash ^= payloadText.charCodeAt(i);
@@ -134,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 5) المؤقت التنازلي للطلب
+  // 6) المؤقت التنازلي للطلب
   let remainingSeconds = 90;
   let timerInterval = null;
   const countdownDisplay = document.getElementById("countdownDisplay");
@@ -189,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTimer();
   drawQrCanvas("ORVEN:ORD-104");
 
-  // 6) نظام نقاط الولاء ومنع تكرار الفاتورة
+  // 7) نظام نقاط الولاء ومنع تكرار الفاتورة
   let totalPoints = 120;
   const usedInvoices = new Set(["INV-100"]);
   const loyaltyForm = document.getElementById("loyaltyForm");
@@ -224,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 7) نموذج طلب التجربة
+  // 8) نموذج طلب التجربة
   const demoForm = document.getElementById("demoForm");
   const placeNameInput = document.getElementById("placeNameInput");
   const cityInput = document.getElementById("cityInput");

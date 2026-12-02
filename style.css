@@ -6,7 +6,6 @@
   --text-cream: #D5C4AE;
   --surface-charcoal: #4A4A46;
   --card-surface: rgba(58, 36, 24, 0.72);
-  --card-elevated: rgba(74, 74, 70, 0.45);
   --border-warm: rgba(168, 132, 98, 0.28);
   --text-soft: rgba(213, 196, 174, 0.78);
 }
@@ -414,6 +413,53 @@ body {
 .narrow-card {
   max-width: 480px;
   margin: 0 auto;
+}
+
+/* قسم التواصل عبر واتساب */
+.whatsapp-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-warm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.whatsapp-label {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(107, 74, 46, 0.55) 0%, rgba(58, 36, 24, 0.9) 100%);
+  border: 1px solid var(--accent-latte-gold);
+  color: var(--text-cream);
+  text-decoration: none;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.whatsapp-btn:hover {
+  background: linear-gradient(135deg, var(--accent-caramel) 0%, #4b2f1f 100%);
+  border-color: var(--text-cream);
+  transform: translateY(-2px);
+}
+
+.whatsapp-icon {
+  width: 22px;
+  height: 22px;
+  color: #36c46e;
+  flex-shrink: 0;
 }
 
 /* أزرار فتح وإغلاق القائمة للجوال */

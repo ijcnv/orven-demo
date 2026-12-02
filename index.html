@@ -10,14 +10,14 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- طبقة الخلفية السحابية والكحلية -->
+  <!-- طبقة الخلفية السحابية الدافئة -->
   <div class="cloud-backdrop" aria-hidden="true">
     <span class="cloud cloud-1"></span>
     <span class="cloud cloud-2"></span>
     <span class="cloud cloud-3"></span>
   </div>
 
-  <!-- غلاف داكن لإغلاق القائمة عند الضغط خارجه على الجوال -->
+  <!-- غلاف القائمة للجوال -->
   <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
 
   <div class="app-shell">
@@ -37,6 +37,10 @@
         <button type="button" class="nav-item active" data-section="homeSection">
           <span>⌂</span>
           <span>الرئيسية</span>
+        </button>
+        <button type="button" class="nav-item" data-section="loginSection">
+          <span>🔑</span>
+          <span>تسجيل الدخول</span>
         </button>
         <button type="button" class="nav-item" data-section="rolesSection">
           <span>◈</span>
@@ -104,6 +108,26 @@
             <p class="card-desc">يعمل مباشرة من المتصفح على الآيفون والسامسونج دون تثبيت.</p>
           </article>
         </div>
+      </section>
+
+      <!-- قسم تسجيل الدخول لصاحب المطعم -->
+      <section id="loginSection" class="page-section">
+        <div class="hero-card">
+          <h2 class="section-title">تسجيل الدخول</h2>
+          <p class="lead-text">
+            بوابة دخول صاحب المطعم أو الكافيه بعد تفعيل الاشتراك لإدارة الفرع وصلاحيات الكاشير والمطبخ.
+          </p>
+        </div>
+
+        <article class="info-card narrow-card">
+          <span class="card-label">دخول المشتركين</span>
+          <form id="ownerLoginForm" class="form-stack">
+            <input type="text" id="loginUsernameInput" class="field-input" placeholder="اسم المستخدم" autocomplete="username" required />
+            <input type="password" id="loginPasswordInput" class="field-input" placeholder="كلمة السر" autocomplete="current-password" required />
+            <button type="submit" class="btn-primary">دخول لوحة المطعم</button>
+          </form>
+          <p class="feedback-msg" id="loginFeedback">أدخل اسم المستخدم وكلمة السر الخاصة باشتراكك.</p>
+        </article>
       </section>
 
       <!-- قسم الأدوار والصلاحيات -->
@@ -247,6 +271,22 @@
             <button type="submit" class="btn-primary">إرسال طلب التجربة</button>
           </form>
           <p class="feedback-msg" id="demoFeedback">جاهز لاستقبال طلب المعاينة.</p>
+
+          <div class="whatsapp-box">
+            <p class="whatsapp-label">للطلب أو للتواصل المباشر عبر واتساب</p>
+            <a
+              href="https://wa.me/967777271708?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20ORVEN"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="whatsapp-btn"
+              aria-label="تواصل عبر واتساب على الرقم +967 777271708"
+            >
+              <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path fill="currentColor" d="M19.11 17.21c-.27-.14-1.61-.79-1.86-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.55.57.65.21 1.25.18 1.72.11.52-.08 1.61-.66 1.84-1.29.23-.64.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32zM16.05 5.33c-5.89 0-10.67 4.78-10.67 10.67 0 1.88.49 3.71 1.42 5.33L5.3 26.67l5.49-1.44a10.62 10.62 0 0 0 5.26 1.39h.01c5.89 0 10.67-4.78 10.67-10.67 0-2.85-1.11-5.53-3.13-7.55a10.6 10.6 0 0 0-7.55-3.07zm0 19.49h-.01a8.85 8.85 0 0 1-4.51-1.23l-.32-.19-3.26.85.87-3.18-.21-.33a8.84 8.84 0 0 1-1.36-4.74c0-4.89 3.98-8.87 8.87-8.87 2.37 0 4.59.92 6.27 2.6a8.82 8.82 0 0 1 2.59 6.27c0 4.89-3.98 8.82-8.92 8.82z"/>
+              </svg>
+              <span dir="ltr">+967 777271708</span>
+            </a>
+          </div>
         </article>
       </section>
     </main>
