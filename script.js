@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1) التحكم بفتح وإغلاق القائمة الجانبية على الجوال
+  // 1) التحكم بفتح وإغلاق القائمة الجانبية على الجوال بدون ظلال معيقة
   const openMenuBtn = document.getElementById("openMenuBtn");
   const closeMenuBtn = document.getElementById("closeMenuBtn");
   const menuBackdrop = document.getElementById("menuBackdrop");
@@ -7,18 +7,22 @@ document.addEventListener("DOMContentLoaded", () => {
   function setMenuOpen(isOpen) {
     document.body.classList.toggle("menu-open", isOpen);
     if (menuBackdrop) {
-      menuBackdrop.setAttribute("aria-hidden", String(!isOpen));
+      menuBackdrop.setAttribute("aria-hidden", "true");
     }
   }
 
   if (openMenuBtn) {
-    openMenuBtn.addEventListener("click", () => setMenuOpen(true));
+    openMenuBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      setMenuOpen(true);
+    });
   }
+
   if (closeMenuBtn) {
-    closeMenuBtn.addEventListener("click", () => setMenuOpen(false));
-  }
-  if (menuBackdrop) {
-    menuBackdrop.addEventListener("click", () => setMenuOpen(false));
+    closeMenuBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      setMenuOpen(false);
+    });
   }
 
   // 2) التنقل بين الأقسام
@@ -76,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 4) مولد رمز QR محلي على Canvas
+  // 4) مولد رمز QR محلي على Canvas بألوان الهوية الدافئة
   const qrCanvas = document.getElementById("qrCanvas");
   const orderCodeText = document.getElementById("orderCodeText");
 
@@ -88,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cellSize = Math.floor(size / cells);
     const offset = Math.floor((size - cells * cellSize) / 2);
 
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "#D5C4AE";
     ctx.fillRect(0, 0, size, size);
 
     // رسم مربعات التحديد الثلاثة في الزوايا
@@ -97,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let dc = 0; dc < 7; dc++) {
           const isBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
           const isCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-          ctx.fillStyle = isBorder || isCenter ? "#070d19" : "#ffffff";
+          ctx.fillStyle = isBorder || isCenter ? "#1A120E" : "#D5C4AE";
           ctx.fillRect(offset + (c + dc) * cellSize, offset + (r + dr) * cellSize, cellSize, cellSize);
         }
       }
@@ -123,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const mix = (hash ^ (r * 31 + c * 17)) >>> 0;
         if (mix % 2 === 0) {
-          ctx.fillStyle = "#070d19";
+          ctx.fillStyle = "#1A120E";
           ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
         }
       }
