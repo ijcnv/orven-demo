@@ -3,268 +3,325 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ORVEN — منصة الأنظمة الذكية للمطاعم والكافيهات</title>
+  <title>ORVEN — بديل أجهزة النداء ونظام الولاء الذكي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- طبقة الخلفية السحابية الدافئة -->
-  <div class="cloud-backdrop" aria-hidden="true">
-    <span class="cloud cloud-1"></span>
-    <span class="cloud cloud-2"></span>
-    <span class="cloud cloud-3"></span>
-  </div>
-
-  <!-- غلاف القائمة للجوال -->
-  <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
-
   <div class="app-shell">
-    <!-- القائمة الجانبية -->
-    <aside id="sideMenu" class="sidebar" aria-label="القائمة الرئيسية">
-      <button type="button" id="closeMenuBtn" class="mobile-menu-close" aria-label="إغلاق القائمة">
-        ✕ إغلاق القائمة
-      </button>
-
-      <div class="brand-box">
-        <div class="brand-mark">✦</div>
-        <h1 class="brand-name">ORVEN</h1>
-        <p class="brand-sub">منصة الأنظمة الذكية</p>
-      </div>
-
-      <nav class="nav-list">
-        <button type="button" class="nav-item active" data-section="homeSection">
-          <span>⌂</span>
-          <span>الرئيسية</span>
-        </button>
-        <button type="button" class="nav-item" data-section="loginSection">
-          <span>🔑</span>
-          <span>تسجيل الدخول</span>
-        </button>
-        <button type="button" class="nav-item" data-section="rolesSection">
-          <span>◈</span>
-          <span>الأدوار والصلاحيات</span>
-        </button>
-        <button type="button" class="nav-item" data-section="trackerSection">
-          <span>◫</span>
-          <span>المؤقت والـ QR</span>
-        </button>
-        <button type="button" class="nav-item" data-section="loyaltySection">
-          <span>❖</span>
-          <span>نقاط الولاء</span>
-        </button>
-        <button type="button" class="nav-item" data-section="plansSection">
-          <span>◪</span>
-          <span>الباقات</span>
-        </button>
-        <button type="button" class="nav-item" data-section="demoSection">
-          <span>✉</span>
-          <span>طلب تجربة</span>
-        </button>
-      </nav>
-    </aside>
-
-    <!-- منطقة المحتوى الرئيسية -->
-    <main class="main-content">
-      <div class="top-bar">
-        <button type="button" id="openMenuBtn" class="mobile-menu-toggle" aria-label="فتح القائمة">
-          ☰ القائمة
-        </button>
-        <div class="breadcrumb" id="breadcrumbText">ORVEN / الرئيسية</div>
-      </div>
-
-      <!-- قسم الرئيسية -->
-      <section id="homeSection" class="page-section active">
-        <div class="hero-card">
-          <h2 class="section-title">الرئيسية</h2>
-          <p class="lead-text">
-            منصة سحابية بنظام الاشتراكات للمطاعم والكافيهات، يمتلك فيها مالك المنصة إدارة النظام ويتولى صاحب المطعم اشتراكه وصلاحيات الكاشير والمطبخ.
-          </p>
+    <!-- الشريط العلوي والقائمة المنسدلة للأسفل -->
+    <header class="floating-menu-bar">
+      <div class="top-nav-row">
+        <div class="brand-strip">
+          <span class="brand-emblem">❖</span>
+          <div class="brand-titles">
+            <h1 class="brand-name">ORVEN</h1>
+            <span class="brand-sub">نظام الدور والولاء الذكي للمطاعم</span>
+          </div>
         </div>
 
-        <div class="stats-grid">
-          <article class="info-card">
-            <span class="card-label">الطلبات اليومية</span>
-            <strong class="card-value accent-text">مباشر</strong>
-            <p class="card-desc">متابعة فورية لحالة الطلب من الكاشير إلى المطبخ والزبون.</p>
+        <button
+          type="button"
+          id="openMenuBtn"
+          class="dropdown-trigger-btn"
+          aria-expanded="false"
+          aria-controls="sideMenu"
+        >
+          <span>القائمة الرئيسية</span>
+          <span class="chevron-arrow" id="menuChevron">▾</span>
+        </button>
+      </div>
+
+      <aside id="sideMenu" class="dropdown-drawer" aria-label="القائمة الرئيسية">
+        <nav class="nav-list">
+          <button type="button" class="nav-item active" data-section="homeSection">
+            <span>كيف يعمل النظام</span>
+          </button>
+          <button type="button" class="nav-item" data-section="loginSection">
+            <span>تسجيل الدخول</span>
+          </button>
+          <button type="button" class="nav-item" data-section="rolesSection">
+            <span>الأدوار والصلاحيات</span>
+          </button>
+          <button type="button" class="nav-item" data-section="trackerSection">
+            <span>الدور والـ QR</span>
+          </button>
+          <button type="button" class="nav-item" data-section="loyaltySection">
+            <span>الأختام والولاء</span>
+          </button>
+          <button type="button" class="nav-item" data-section="plansSection">
+            <span>الباقات</span>
+          </button>
+          <button type="button" class="nav-item" data-section="demoSection">
+            <span>طلب تجربة</span>
+          </button>
+        </nav>
+
+        <button type="button" id="closeMenuBtn" class="drawer-close-btn">
+          ▴ إغلاق القائمة
+        </button>
+      </aside>
+    </header>
+
+    <!-- شريط المسار العلوي -->
+    <div class="status-ribbon">
+      <span class="slide-counter" id="slideCounterText">01 / 07</span>
+      <span class="breadcrumb" id="breadcrumbText">ORVEN — كيف يعمل النظام</span>
+      <span class="domain-tag">orven.io</span>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <!-- 1. قسم الرئيسية (نفس تخطيط العرض التقديمي الأنيق بعمودين) -->
+      <section id="homeSection" class="page-section active">
+        <div class="presentation-stage">
+          <!-- العمود الأيمن: الشرح والعنوان -->
+          <div class="stage-text-col">
+            <span class="kicker-label">النظام الذكي • بدون تطبيق ولا بيجر</span>
+            <h2 class="hero-headline">«الزبون يقعد، وجواله ينادي عليه»</h2>
+            <p class="hero-body">
+              يمسح الضيف رمز QR من الطاولة أو الكاونتر فيفتح طلبه فوراً على متصفح جواله، يتابع العدّاد التنازلي للتحضير، ويرن ويهتز جواله فور الجاهزية، ثم يقيّم المطعم ويجمع أختامه.
+            </p>
+
+            <div class="callout-pill">
+              بديل أجهزة النداء التقليدية مع بطاقة أختام رقمية تمنع تكرار الفواتير
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-primary" data-jump-section="trackerSection">جرّب الدور والـ QR</button>
+              <button type="button" class="btn-secondary" data-jump-section="demoSection">اطلب تجربة للمطعم</button>
+            </div>
+          </div>
+
+          <!-- العمود الأيسر: معاينة حية لشاشة الجوال وبطاقة QR -->
+          <div class="stage-visual-col">
+            <div class="mockup-frame">
+              <!-- بطاقة الطاولة QR -->
+              <div class="table-stand-card">
+                <span class="mini-tag">بطاقة الكاونتر</span>
+                <div class="mini-qr-visual">
+                  <div class="qr-pattern"></div>
+                </div>
+                <strong class="stand-title">امسح وتابع طلبك</strong>
+                <span class="stand-sub">بدون تحميل تطبيق</span>
+              </div>
+
+              <!-- معاينة شاشة جوال الزبون -->
+              <div class="phone-preview">
+                <div class="phone-notch"></div>
+                <div class="phone-header">
+                  <span class="phone-dot"></span>
+                  <span>متابعة الطلب المباشر</span>
+                </div>
+                <div class="phone-bubble-dark">
+                  طلب رقم <strong>112</strong> قيد التحضير الآن
+                </div>
+                <div class="phone-bubble-light">
+                  <span class="phone-timer-preview">01:30</span>
+                  <small>سيرن جوالك فور جاهزية الطلب</small>
+                </div>
+                <div class="phone-stamp-bar">
+                  <span>بطاقة الولاء: 4 / 6 أختام</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقات الخطوات الأربع أسفل العرض -->
+        <div class="steps-grid">
+          <article class="clean-card">
+            <span class="step-badge">01</span>
+            <h3 class="card-title">يمسح الكود بكاميرته</h3>
+            <p class="card-text">يفتح طلبه مباشرة دون كتابة أرقام أو تثبيت تطبيق.</p>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">مؤقت الانتظار</span>
-            <strong class="card-value accent-text">ثواني / دقائق</strong>
-            <p class="card-desc">عدّاد تنازلي واضح مع تنبيه صوتي عند اقتراب جاهزية الطلب.</p>
+          <article class="clean-card">
+            <span class="step-badge">02</span>
+            <h3 class="card-title">يرى العدّاد التنازلي</h3>
+            <p class="card-text">يعرف الوقت المتبقي للتحضير وهو جالس براحة.</p>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">كرت الولاء</span>
-            <strong class="card-value accent-text">QR متجدد</strong>
-            <p class="card-desc">تجميع النقاط عبر الفواتير مع منع تكرار نفس رقم الفاتورة.</p>
+          <article class="clean-card">
+            <span class="step-badge">03</span>
+            <h3 class="card-title">رنين واهتزاز فوري</h3>
+            <p class="card-text">شاشة «طلبك جاهز» مع تنبيه صوتي عند ضغط الموظف.</p>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">تجربة الزبون</span>
-            <strong class="card-value accent-text">تطبيق للزبون</strong>
-            <p class="card-desc">يعمل مباشرة من المتصفح على الآيفون والسامسونج دون تثبيت.</p>
+          <article class="clean-card">
+            <span class="step-badge">04</span>
+            <h3 class="card-title">تقييم وختم ولاء</h3>
+            <p class="card-text">زر تقييم Google مباشر وختم مكافأة لعودة الضيف.</p>
           </article>
         </div>
       </section>
 
-      <!-- قسم تسجيل الدخول لصاحب المطعم -->
+      <!-- 2. قسم تسجيل الدخول لصاحب المطعم -->
       <section id="loginSection" class="page-section">
-        <div class="hero-card">
-          <h2 class="section-title">تسجيل الدخول</h2>
-          <p class="lead-text">
-            بوابة دخول صاحب المطعم أو الكافيه بعد تفعيل الاشتراك لإدارة الفرع وصلاحيات الكاشير والمطبخ.
+        <div class="clean-card narrow-card">
+          <span class="kicker-label">بوابة المشتركين</span>
+          <h2 class="section-headline">تسجيل دخول صاحب المطعم</h2>
+          <p class="card-text">
+            أدخل بيانات اشتراكك لإدارة الفرع، ضبط قاعدة الأختام، وصلاحيات الكاشير والمطبخ.
           </p>
-        </div>
 
-        <article class="info-card narrow-card">
-          <span class="card-label">دخول المشتركين</span>
           <form id="ownerLoginForm" class="form-stack">
             <input type="text" id="loginUsernameInput" class="field-input" placeholder="اسم المستخدم" autocomplete="username" required />
             <input type="password" id="loginPasswordInput" class="field-input" placeholder="كلمة السر" autocomplete="current-password" required />
             <button type="submit" class="btn-primary">دخول لوحة المطعم</button>
           </form>
-          <p class="feedback-msg" id="loginFeedback">أدخل اسم المستخدم وكلمة السر الخاصة باشتراكك.</p>
-        </article>
+          <p class="feedback-msg" id="loginFeedback">جاهز للتحقق من بيانات الاشتراك.</p>
+        </div>
       </section>
 
-      <!-- قسم الأدوار والصلاحيات -->
+      <!-- 3. قسم الأدوار والصلاحيات -->
       <section id="rolesSection" class="page-section">
-        <div class="hero-card">
-          <h2 class="section-title">الأدوار والصلاحيات</h2>
-          <p class="lead-text">
-            تسلسل تشغيلي واضح يبدأ بمالك المنصة وصولاً إلى الزبون مع فصل الصلاحيات حسب الدور.
-          </p>
+        <div class="section-header-card">
+          <span class="kicker-label">هيكلية التشغيل</span>
+          <h2 class="section-headline">الأدوار والصلاحيات في ORVEN</h2>
+          <p class="card-text">تسلسل واضح يربط إدارة المنصة بتشغيل الكاونتر والمطبخ وتجربة الضيف.</p>
         </div>
 
-        <div class="cards-list">
-          <article class="info-card">
-            <span class="card-label">المستوى 1</span>
-            <h3 class="card-heading">مالك المنصة (ORVEN)</h3>
-            <p class="card-desc">إدارة الباقات، تفعيل حسابات المطاعم والكافيهات، ومراقبة تشغيل النظام.</p>
+        <div class="steps-grid">
+          <article class="clean-card">
+            <span class="step-badge">المستوى 1</span>
+            <h3 class="card-title">مالك المنصة (ORVEN)</h3>
+            <p class="card-text">إدارة الاشتراكات والباقات وتفعيل حسابات المطاعم والكافيهات.</p>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">المستوى 2</span>
-            <h3 class="card-heading">صاحب المطعم / الكافيه</h3>
-            <p class="card-desc">إدارة الفرع، إعدادات العروض والنقاط، وإنشاء حسابات الكاشير والمطبخ.</p>
+          <article class="clean-card">
+            <span class="step-badge">المستوى 2</span>
+            <h3 class="card-title">صاحب المطعم / الكافيه</h3>
+            <p class="card-text">إدارة الفرع، تخصيص المكافآت ورابط تقييم Google، ومتابعة التقارير.</p>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">المستوى 3</span>
-            <h3 class="card-heading">الكاشير والمطبخ</h3>
-            <p class="card-desc">إصدار الطلبات، تشغيل المؤقت، وتحديث حالة التجهيز لحظياً.</p>
+          <article class="clean-card">
+            <span class="step-badge">المستوى 3</span>
+            <h3 class="card-title">الكاشير والمطبخ</h3>
+            <p class="card-text">تشغيل العدّاد، ضغطة «جاهز» لتنبيه الضيف، وختم الفواتير.</p>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">المستوى 4</span>
-            <h3 class="card-heading">الزبون</h3>
-            <p class="card-desc">متابعة حالة الطلب عبر رمز QR والعد التنازلي وجمع نقاط الولاء.</p>
+          <article class="clean-card">
+            <span class="step-badge">المستوى 4</span>
+            <h3 class="card-title">الضيف / الزبون</h3>
+            <p class="card-text">متابعة الدور بالـ QR، سماع التنبيه الصوتي، والتقييم وجمع الأختام.</p>
           </article>
         </div>
       </section>
 
-      <!-- قسم المؤقت والـ QR -->
+      <!-- 4. قسم الدور والـ QR والتنبيه والتقييم -->
       <section id="trackerSection" class="page-section">
-        <div class="hero-card">
-          <h2 class="section-title">المؤقت والـ QR</h2>
-          <p class="lead-text">
-            تجربة مباشرة لمتابعة الطلب عبر رمز QR والعد التنازلي مع تنبيه صوتي عند انتهاء الوقت.
-          </p>
+        <div class="section-header-card">
+          <span class="kicker-label">محاكاة حية</span>
+          <h2 class="section-headline">متابعة الدور والـ QR والتنبيه الصوتي</h2>
+          <p class="card-text">شغّل المؤقت أو اضغط «الطلب جاهز» لتجربة الرنين والاهتزاز وظهور تقييم Google.</p>
         </div>
 
-        <div class="interactive-grid">
-          <article class="info-card">
-            <span class="card-label">رقم الطلب</span>
-            <strong class="card-value" id="orderCodeText">ORD-104</strong>
+        <div class="two-col-grid">
+          <article class="clean-card">
+            <span class="kicker-label">رقم الطلب النشط</span>
+            <strong class="big-code" id="orderCodeText">ORD-112</strong>
             <div class="timer-display" id="countdownDisplay">01:30</div>
-            <p class="card-desc" id="orderStatusText">الطلب قيد التجهيز في المطبخ</p>
+            <p class="card-text" id="orderStatusText">بالتحضير — الضيف يتابع العدّاد على جواله</p>
 
             <div class="btn-row">
-              <button type="button" id="startTimerBtn" class="btn-primary">تشغيل / استئناف</button>
-              <button type="button" id="resetTimerBtn" class="btn-secondary">طلب جديد (90 ثانية)</button>
-              <button type="button" id="testChimeBtn" class="btn-secondary">تجربة التنبيه</button>
+              <button type="button" id="startTimerBtn" class="btn-primary">تشغيل المؤقت</button>
+              <button type="button" id="markReadyBtn" class="btn-olive">جاهز! (تنبيه)</button>
+              <button type="button" id="resetTimerBtn" class="btn-secondary">طلب جديد</button>
+            </div>
+
+            <div id="reviewPromptBox" class="review-box is-hidden">
+              <p class="card-text">طلبك جاهز على الكاونتر! بعد الاستلام يقدر الضيف يقيّم المطعم:</p>
+              <a
+                id="googleReviewLink"
+                href="https://www.google.com/maps/search/?api=1&query=Sanaa+Restaurant+Review"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary review-link-btn"
+              >
+                ★ قيّم المطعم على Google
+              </a>
             </div>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">رمز متابعة الطلب</span>
+          <article class="clean-card">
+            <span class="kicker-label">رمز متابعة الطلب (QR)</span>
             <div class="qr-box">
               <canvas id="qrCanvas" width="180" height="180"></canvas>
             </div>
-            <p class="card-desc">يتم توليد الرمز محلياً لضمان سرعة الظهور على جوال الزبون.</p>
+            <p class="card-text">يولّد محلياً لفتح صفحة الطلب مباشرة على جوال الضيف.</p>
           </article>
         </div>
       </section>
 
-      <!-- قسم نقاط الولاء -->
+      <!-- 5. قسم الأختام والولاء -->
       <section id="loyaltySection" class="page-section">
-        <div class="hero-card">
-          <h2 class="section-title">نقاط الولاء</h2>
-          <p class="lead-text">
-            إضافة نقاط للزبون بناءً على الفاتورة مع منع إدخال نفس رقم الفاتورة أكثر من مرة.
-          </p>
+        <div class="section-header-card">
+          <span class="kicker-label">نظام الولاء الرقمي</span>
+          <h2 class="section-headline">بطاقة الأختام والمكافآت</h2>
+          <p class="card-text">6 أختام = مشروب أو طبق ضيافة مجاني، مع منع تكرار نفس رقم الفاتورة.</p>
         </div>
 
-        <div class="interactive-grid">
-          <article class="info-card">
-            <span class="card-label">رصيد النقاط الحالي</span>
-            <strong class="card-value accent-text" id="pointsBalance">120 نقطة</strong>
+        <div class="two-col-grid">
+          <article class="clean-card">
+            <span class="kicker-label">تقدم الأختام</span>
+            <strong class="big-code" id="stampsProgressText">2 / 6 أختام</strong>
+            <p class="card-text" id="rewardStatusText">المكافأة: مشروب ضيافة مجاني (الرصيد: 120 نقطة)</p>
 
             <form id="loyaltyForm" class="form-stack">
               <input type="text" id="invoiceInput" class="field-input" placeholder="رقم الفاتورة (مثال: INV-501)" required />
               <input type="number" id="pointsInput" class="field-input" placeholder="عدد النقاط" min="1" max="5000" value="25" required />
-              <button type="submit" class="btn-primary">إضافة النقاط</button>
+              <button type="submit" class="btn-primary">إضافة ختم ونقاط</button>
             </form>
 
-            <p class="feedback-msg" id="loyaltyFeedback">أدخل رقم فاتورة جديد لإضافة النقاط.</p>
+            <div class="btn-row">
+              <button type="button" id="redeemRewardBtn" class="btn-secondary">استبدال المكافأة</button>
+            </div>
+
+            <p class="feedback-msg" id="loyaltyFeedback">أدخل رقم فاتورة جديد لإضافة ختم ونقاط.</p>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">الفواتير المسجلة</span>
+          <article class="clean-card">
+            <span class="kicker-label">سجل الفواتير المسجلة</span>
             <ul id="usedInvoicesList" class="invoice-list">
-              <li>INV-100 — +120 نقطة</li>
+              <li>INV-100 — +120 نقطة (ختم مسجل)</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <!-- قسم الباقات -->
+      <!-- 6. قسم الباقات -->
       <section id="plansSection" class="page-section">
-        <div class="hero-card">
-          <h2 class="section-title">الباقات</h2>
-          <p class="lead-text">
-            باقات اشتراك مرنة تناسب الكافيهات الناشئة والمطاعم متعددة الفروع.
-          </p>
+        <div class="section-header-card">
+          <span class="kicker-label">خطط الاشتراك</span>
+          <h2 class="section-headline">باقات مرنة للمطاعم والكافيهات</h2>
+          <p class="card-text">تشمل QR الكاونتر والطاولات، التنبيه الصوتي، دعوة تقييم Google، وبطاقة الأختام.</p>
         </div>
 
-        <div class="stats-grid">
-          <article class="info-card">
-            <span class="card-label">الباقة الأساسية</span>
-            <strong class="card-value accent-text">كافيه واحد</strong>
-            <p class="card-desc">تتبع الطلبات عبر QR، المؤقت الصوتي، ونقاط الولاء الأساسية.</p>
+        <div class="two-col-grid">
+          <article class="clean-card">
+            <span class="kicker-label">الباقة الشهرية</span>
+            <strong class="big-code">مرنة بلا عقد</strong>
+            <p class="card-text">تشغيل كامل لنظام الدور والـ QR والأختام لفرع واحد مع دعم فني مباشر.</p>
           </article>
 
-          <article class="info-card">
-            <span class="card-label">الباقة المتقدمة</span>
-            <strong class="card-value accent-text">مطعم متكامل</strong>
-            <p class="card-desc">شاشة مطبخ، صلاحيات الكاشير، وتقارير الطلبات والفواتير.</p>
+          <article class="clean-card">
+            <span class="kicker-label">الباقة السنوية</span>
+            <strong class="big-code">الأوفر سنوياً</strong>
+            <p class="card-text">توفير سنوي مع تقارير الأداء وإدارة الصلاحيات وتعدد الشاشات.</p>
           </article>
         </div>
       </section>
 
-      <!-- قسم طلب تجربة -->
+      <!-- 7. قسم طلب تجربة -->
       <section id="demoSection" class="page-section">
-        <div class="hero-card">
-          <h2 class="section-title">طلب تجربة</h2>
-          <p class="lead-text">
-            سجّل بيانات المنشأة لتجهيز نسخة معاينة خاصة بمطعمك أو الكافيه.
-          </p>
-        </div>
+        <div class="clean-card narrow-card">
+          <span class="kicker-label">ابدأ الآن</span>
+          <h2 class="section-headline">طلب تجربة للمطعم أو الكافيه</h2>
+          <p class="card-text">سجّل بيانات منشأتك لتجهيز نسخة معاينة أو تواصل معنا مباشرة عبر واتساب.</p>
 
-        <article class="info-card narrow-card">
           <form id="demoForm" class="form-stack">
             <input type="text" id="placeNameInput" class="field-input" placeholder="اسم المطعم أو الكافيه" required />
             <input type="text" id="cityInput" class="field-input" placeholder="المدينة (مثال: صنعاء)" required />
@@ -287,7 +344,7 @@
               <span dir="ltr">+967 777271708</span>
             </a>
           </div>
-        </article>
+        </div>
       </section>
     </main>
   </div>

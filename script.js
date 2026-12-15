@@ -1,58 +1,90 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1) التحكم بفتح وإغلاق القائمة الجانبية على الجوال بدون ظلال معيقة
+  // 1) القائمة العلوية المنسدلة للأسفل
+  const menuBar = document.querySelector(".floating-menu-bar");
   const openMenuBtn = document.getElementById("openMenuBtn");
   const closeMenuBtn = document.getElementById("closeMenuBtn");
-  const menuBackdrop = document.getElementById("menuBackdrop");
 
-  function setMenuOpen(isOpen) {
-    document.body.classList.toggle("menu-open", isOpen);
-    if (menuBackdrop) {
-      menuBackdrop.setAttribute("aria-hidden", "true");
+  function setDrawerOpen(isOpen) {
+    if (!menuBar) return;
+    menuBar.classList.toggle("is-open", isOpen);
+    if (openMenuBtn) {
+      openMenuBtn.setAttribute("aria-expanded", String(isOpen));
     }
   }
 
   if (openMenuBtn) {
     openMenuBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      setMenuOpen(true);
+      const currentlyOpen = menuBar ? menuBar.classList.contains("is-open") : false;
+      setDrawerOpen(!currentlyOpen);
     });
   }
 
   if (closeMenuBtn) {
     closeMenuBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      setMenuOpen(false);
+      setDrawerOpen(false);
     });
   }
 
-  // 2) التنقل بين الأقسام
+  // 2) التنقل بين الأقسام وتحديث عدّاد الشرائح
   const navItems = document.querySelectorAll(".nav-item");
   const sections = document.querySelectorAll(".page-section");
   const breadcrumbText = document.getElementById("breadcrumbText");
+  const slideCounterText = document.getElementById("slideCounterText");
+  const sectionOrder = [
+    "homeSection",
+    "loginSection",
+    "rolesSection",
+    "trackerSection",
+    "loyaltySection",
+    "plansSection",
+    "demoSection"
+  ];
+
+  function navigateToSection(targetId, customLabel) {
+    const matchingNav = Array.from(navItems).find(
+      (item) => item.getAttribute("data-section") === targetId
+    );
+    const label = customLabel || (matchingNav ? matchingNav.textContent.trim() : "كيف يعمل النظام");
+
+    navItems.forEach((item) => {
+      item.classList.toggle("active", item.getAttribute("data-section") === targetId);
+    });
+
+    sections.forEach((sec) => {
+      sec.classList.toggle("active", sec.id === targetId);
+    });
+
+    if (breadcrumbText) {
+      breadcrumbText.textContent = `ORVEN — ${label}`;
+    }
+
+    if (slideCounterText) {
+      const idx = sectionOrder.indexOf(targetId);
+      const num = idx >= 0 ? String(idx + 1).padStart(2, "0") : "01";
+      slideCounterText.textContent = `${num} / 07`;
+    }
+
+    setDrawerOpen(false);
+  }
 
   navItems.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetId = btn.getAttribute("data-section");
-      const label = btn.textContent.trim().replace(/^[^\s]+\s*/, "");
-
-      navItems.forEach((item) => item.classList.remove("active"));
-      btn.classList.add("active");
-
-      sections.forEach((sec) => {
-        sec.classList.toggle("active", sec.id === targetId);
-      });
-
-      if (breadcrumbText) {
-        breadcrumbText.textContent = `ORVEN / ${label}`;
-      }
-
-      if (window.innerWidth <= 820) {
-        setMenuOpen(false);
-      }
+      const label = btn.textContent.trim();
+      navigateToSection(targetId, label);
     });
   });
 
-  // 3) نموذج تسجيل دخول صاحب المطعم
+  document.querySelectorAll("[data-jump-section]").forEach((jumpBtn) => {
+    jumpBtn.addEventListener("click", () => {
+      const targetId = jumpBtn.getAttribute("data-jump-section");
+      navigateToSection(targetId);
+    });
+  });
+
+  // 3) تسجيل دخول صاحب المطعم
   const ownerLoginForm = document.getElementById("ownerLoginForm");
   const loginUsernameInput = document.getElementById("loginUsernameInput");
   const loginPasswordInput = document.getElementById("loginPasswordInput");
@@ -65,17 +97,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const password = (loginPasswordInput.value || "").trim();
       if (!username || !password) return;
 
-      loginFeedback.textContent = `مرحباً (${username})، جاري التحقق من بيانات اشتراك المطعم...`;
+      loginFeedback.textContent = `مرحباً (${username})، تم تسجيل الدخول للمعاينة؛ سيتم ربط التحقق المشفر بالخادم في المرحلة القادمة.`;
       loginPasswordInput.value = "";
     });
   }
 
-  // 4) تنبيه صوتي (Chime) باستخدام Web Audio API
+  // 4) تنبيه صوتي واهتزاز عند جاهزية الدور
   function playChime() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       const ctx = new AudioCtx();
-      const notes = [587.33, 880]; // D5 ثم A5
+      const notes = [659.25, 987.77];
 
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
@@ -83,22 +115,26 @@ document.addEventListener("DOMContentLoaded", () => {
         osc.type = "sine";
         osc.frequency.value = freq;
 
-        const startAt = ctx.currentTime + idx * 0.22;
+        const startAt = ctx.currentTime + idx * 0.2;
         gain.gain.setValueAtTime(0.001, startAt);
-        gain.gain.exponentialRampToValueAtTime(0.18, startAt + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.2, startAt + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.36);
 
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(startAt);
-        osc.stop(startAt + 0.36);
+        osc.stop(startAt + 0.38);
       });
+
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 80, 240]);
+      }
     } catch (_) {
       // تجاهل إذا منع المتصفح الصوت قبل التفاعل
     }
   }
 
-  // 5) مولد رمز QR محلي على Canvas بألوان الهوية الدافئة
+  // 5) مولد رمز QR محلي على Canvas
   const qrCanvas = document.getElementById("qrCanvas");
   const orderCodeText = document.getElementById("orderCodeText");
 
@@ -110,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const cellSize = Math.floor(size / cells);
     const offset = Math.floor((size - cells * cellSize) / 2);
 
-    ctx.fillStyle = "#D5C4AE";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, size, size);
 
     function drawFinder(r, c) {
@@ -118,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let dc = 0; dc < 7; dc++) {
           const isBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
           const isCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-          ctx.fillStyle = isBorder || isCenter ? "#1A120E" : "#D5C4AE";
+          ctx.fillStyle = isBorder || isCenter ? "#1f2328" : "#ffffff";
           ctx.fillRect(offset + (c + dc) * cellSize, offset + (r + dr) * cellSize, cellSize, cellSize);
         }
       }
@@ -143,21 +179,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const mix = (hash ^ (r * 31 + c * 17)) >>> 0;
         if (mix % 2 === 0) {
-          ctx.fillStyle = "#1A120E";
+          ctx.fillStyle = "#1f2328";
           ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
         }
       }
     }
   }
 
-  // 6) المؤقت التنازلي للطلب
+  // 6) المؤقت التنازلي للدور وزر الجاهزية وتقييم Google
   let remainingSeconds = 90;
   let timerInterval = null;
   const countdownDisplay = document.getElementById("countdownDisplay");
   const orderStatusText = document.getElementById("orderStatusText");
   const startTimerBtn = document.getElementById("startTimerBtn");
+  const markReadyBtn = document.getElementById("markReadyBtn");
   const resetTimerBtn = document.getElementById("resetTimerBtn");
-  const testChimeBtn = document.getElementById("testChimeBtn");
+  const reviewPromptBox = document.getElementById("reviewPromptBox");
 
   function renderTimer() {
     if (!countdownDisplay) return;
@@ -166,22 +203,31 @@ document.addEventListener("DOMContentLoaded", () => {
     countdownDisplay.textContent = `${mins}:${secs}`;
   }
 
-  function startTimer() {
-    if (timerInterval) return;
+  function triggerOrderReady() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    remainingSeconds = 0;
+    renderTimer();
     if (orderStatusText) {
-      orderStatusText.textContent = "المؤقت يعمل — جاري تجهيز الطلب";
+      orderStatusText.textContent = "طلبك جاهز على الكاونتر! تم إطلاق التنبيه الصوتي.";
+    }
+    if (reviewPromptBox) {
+      reviewPromptBox.classList.remove("is-hidden");
+    }
+    playChime();
+  }
+
+  function startTimer() {
+    if (timerInterval || remainingSeconds <= 0) return;
+    if (orderStatusText) {
+      orderStatusText.textContent = "بالتحضير — الضيف يتابع العدّاد على جواله";
     }
     timerInterval = setInterval(() => {
-      if (remainingSeconds > 0) {
+      if (remainingSeconds > 1) {
         remainingSeconds -= 1;
         renderTimer();
       } else {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        if (orderStatusText) {
-          orderStatusText.textContent = "الطلب جاهز للاستلام!";
-        }
-        playChime();
+        triggerOrderReady();
       }
     }, 1000);
   }
@@ -193,27 +239,45 @@ document.addEventListener("DOMContentLoaded", () => {
     const randomOrderNum = Math.floor(105 + Math.random() * 890);
     const code = `ORD-${randomOrderNum}`;
     if (orderCodeText) orderCodeText.textContent = code;
-    if (orderStatusText) orderStatusText.textContent = "تم إنشاء طلب جديد — جاهز للتشغيل";
+    if (orderStatusText) orderStatusText.textContent = "طلب جديد — جاهز لتشغيل العدّاد";
+    if (reviewPromptBox) reviewPromptBox.classList.add("is-hidden");
     renderTimer();
     drawQrCanvas(`ORVEN:${code}`);
   }
 
   if (startTimerBtn) startTimerBtn.addEventListener("click", startTimer);
+  if (markReadyBtn) markReadyBtn.addEventListener("click", triggerOrderReady);
   if (resetTimerBtn) resetTimerBtn.addEventListener("click", resetOrder);
-  if (testChimeBtn) testChimeBtn.addEventListener("click", playChime);
 
   renderTimer();
-  drawQrCanvas("ORVEN:ORD-104");
+  drawQrCanvas("ORVEN:ORD-112");
 
-  // 7) نظام نقاط الولاء ومنع تكرار الفاتورة
+  // 7) نظام الأختام والمكافآت ونقاط الولاء مع منع تكرار الفاتورة
+  const stampsTarget = 6;
+  let currentStamps = 2;
   let totalPoints = 120;
   const usedInvoices = new Set(["INV-100"]);
+
   const loyaltyForm = document.getElementById("loyaltyForm");
   const invoiceInput = document.getElementById("invoiceInput");
   const pointsInput = document.getElementById("pointsInput");
-  const pointsBalance = document.getElementById("pointsBalance");
+  const stampsProgressText = document.getElementById("stampsProgressText");
+  const rewardStatusText = document.getElementById("rewardStatusText");
+  const redeemRewardBtn = document.getElementById("redeemRewardBtn");
   const loyaltyFeedback = document.getElementById("loyaltyFeedback");
   const usedInvoicesList = document.getElementById("usedInvoicesList");
+
+  function refreshLoyaltyDisplay() {
+    if (stampsProgressText) {
+      stampsProgressText.textContent = `${currentStamps} / ${stampsTarget} أختام`;
+    }
+    if (rewardStatusText) {
+      const rewardHint = currentStamps >= stampsTarget
+        ? "المكافأة مكتملة وجاهزة للاستبدال!"
+        : `المكافأة: مشروب ضيافة مجاني (الرصيد: ${totalPoints} نقطة)`;
+      rewardStatusText.textContent = rewardHint;
+    }
+  }
 
   if (loyaltyForm) {
     loyaltyForm.addEventListener("submit", (e) => {
@@ -230,15 +294,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
       usedInvoices.add(invoiceCode);
       totalPoints += addedPts;
-      pointsBalance.textContent = `${totalPoints} نقطة`;
-      loyaltyFeedback.textContent = `تمت إضافة +${addedPts} نقطة للفاتورة ${invoiceCode}.`;
+      currentStamps = Math.min(stampsTarget, currentStamps + 1);
+      refreshLoyaltyDisplay();
+
+      loyaltyFeedback.textContent = `تمت إضافة ختم و+${addedPts} نقطة للفاتورة ${invoiceCode}.`;
 
       const li = document.createElement("li");
-      li.textContent = `${invoiceCode} — +${addedPts} نقطة`;
+      li.textContent = `${invoiceCode} — ختم + ${addedPts} نقطة`;
       usedInvoicesList.prepend(li);
       invoiceInput.value = "";
     });
   }
+
+  if (redeemRewardBtn) {
+    redeemRewardBtn.addEventListener("click", () => {
+      if (currentStamps < stampsTarget) {
+        loyaltyFeedback.textContent = `باقي (${stampsTarget - currentStamps}) أختام لاستبدال المكافأة.`;
+        return;
+      }
+      currentStamps = 0;
+      refreshLoyaltyDisplay();
+      loyaltyFeedback.textContent = "تم استبدال المكافأة بنجاح وتصفير عدّاد الأختام للدورة الجديدة.";
+
+      const li = document.createElement("li");
+      li.textContent = "استبدال مكافأة — تم تصفير الأختام";
+      usedInvoicesList.prepend(li);
+    });
+  }
+
+  refreshLoyaltyDisplay();
 
   // 8) نموذج طلب التجربة
   const demoForm = document.getElementById("demoForm");
