@@ -74,10 +74,9 @@
 
     <!-- المحتوى الرئيسي -->
     <main class="main-content">
-      <!-- 1. قسم الرئيسية (نفس تخطيط العرض التقديمي الأنيق بعمودين) -->
+      <!-- 1. قسم الرئيسية -->
       <section id="homeSection" class="page-section active">
-        <div class="presentation-stage">
-          <!-- العمود الأيمن: الشرح والعنوان -->
+        <div class="presentation-stage reveal-pop">
           <div class="stage-text-col">
             <span class="kicker-label">النظام الذكي • بدون تطبيق ولا بيجر</span>
             <h2 class="hero-headline">«الزبون يقعد، وجواله ينادي عليه»</h2>
@@ -95,10 +94,8 @@
             </div>
           </div>
 
-          <!-- العمود الأيسر: معاينة حية لشاشة الجوال وبطاقة QR -->
           <div class="stage-visual-col">
             <div class="mockup-frame">
-              <!-- بطاقة الطاولة QR -->
               <div class="table-stand-card">
                 <span class="mini-tag">بطاقة الكاونتر</span>
                 <div class="mini-qr-visual">
@@ -108,7 +105,6 @@
                 <span class="stand-sub">بدون تحميل تطبيق</span>
               </div>
 
-              <!-- معاينة شاشة جوال الزبون -->
               <div class="phone-preview">
                 <div class="phone-notch"></div>
                 <div class="phone-header">
@@ -130,37 +126,51 @@
           </div>
         </div>
 
-        <!-- بطاقات الخطوات الأربع أسفل العرض -->
         <div class="steps-grid">
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 60ms;">
             <span class="step-badge">01</span>
             <h3 class="card-title">يمسح الكود بكاميرته</h3>
             <p class="card-text">يفتح طلبه مباشرة دون كتابة أرقام أو تثبيت تطبيق.</p>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 140ms;">
             <span class="step-badge">02</span>
             <h3 class="card-title">يرى العدّاد التنازلي</h3>
             <p class="card-text">يعرف الوقت المتبقي للتحضير وهو جالس براحة.</p>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 220ms;">
             <span class="step-badge">03</span>
             <h3 class="card-title">رنين واهتزاز فوري</h3>
             <p class="card-text">شاشة «طلبك جاهز» مع تنبيه صوتي عند ضغط الموظف.</p>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 300ms;">
             <span class="step-badge">04</span>
             <h3 class="card-title">تقييم وختم ولاء</h3>
             <p class="card-text">زر تقييم Google مباشر وختم مكافأة لعودة الضيف.</p>
           </article>
         </div>
+
+        <div class="section-header-card reveal-pop" style="--reveal-delay: 120ms;">
+          <span class="kicker-label">مقارنة سريعة</span>
+          <h3 class="section-headline">لماذا يستغني المطعم عن أجهزة النداء؟</h3>
+          <div class="two-col-grid">
+            <div class="compare-box reveal-pop" style="--reveal-delay: 160ms;">
+              <strong class="card-title">أجهزة البيجر التقليدية</strong>
+              <p class="card-text">تحتاج صيانة وشحن، قد تضيع من الطاولات، ولا تعرض عدّاد الوقت للضيف.</p>
+            </div>
+            <div class="compare-box compare-highlight reveal-pop" style="--reveal-delay: 240ms;">
+              <strong class="card-title">نظام ORVEN عبر جوال الضيف</strong>
+              <p class="card-text">بدون أي أجهزة إضافية، عدّاد مباشر، رنين واهتزاز، تقييم Google، وأختام ولاء.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 2. قسم تسجيل الدخول لصاحب المطعم -->
       <section id="loginSection" class="page-section">
-        <div class="clean-card narrow-card">
+        <div class="clean-card narrow-card reveal-pop">
           <span class="kicker-label">بوابة المشتركين</span>
           <h2 class="section-headline">تسجيل دخول صاحب المطعم</h2>
           <p class="card-text">
@@ -178,32 +188,32 @@
 
       <!-- 3. قسم الأدوار والصلاحيات -->
       <section id="rolesSection" class="page-section">
-        <div class="section-header-card">
+        <div class="section-header-card reveal-pop">
           <span class="kicker-label">هيكلية التشغيل</span>
           <h2 class="section-headline">الأدوار والصلاحيات في ORVEN</h2>
           <p class="card-text">تسلسل واضح يربط إدارة المنصة بتشغيل الكاونتر والمطبخ وتجربة الضيف.</p>
         </div>
 
         <div class="steps-grid">
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 60ms;">
             <span class="step-badge">المستوى 1</span>
             <h3 class="card-title">مالك المنصة (ORVEN)</h3>
             <p class="card-text">إدارة الاشتراكات والباقات وتفعيل حسابات المطاعم والكافيهات.</p>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 140ms;">
             <span class="step-badge">المستوى 2</span>
             <h3 class="card-title">صاحب المطعم / الكافيه</h3>
             <p class="card-text">إدارة الفرع، تخصيص المكافآت ورابط تقييم Google، ومتابعة التقارير.</p>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 220ms;">
             <span class="step-badge">المستوى 3</span>
             <h3 class="card-title">الكاشير والمطبخ</h3>
             <p class="card-text">تشغيل العدّاد، ضغطة «جاهز» لتنبيه الضيف، وختم الفواتير.</p>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 300ms;">
             <span class="step-badge">المستوى 4</span>
             <h3 class="card-title">الضيف / الزبون</h3>
             <p class="card-text">متابعة الدور بالـ QR، سماع التنبيه الصوتي، والتقييم وجمع الأختام.</p>
@@ -213,14 +223,14 @@
 
       <!-- 4. قسم الدور والـ QR والتنبيه والتقييم -->
       <section id="trackerSection" class="page-section">
-        <div class="section-header-card">
+        <div class="section-header-card reveal-pop">
           <span class="kicker-label">محاكاة حية</span>
           <h2 class="section-headline">متابعة الدور والـ QR والتنبيه الصوتي</h2>
           <p class="card-text">شغّل المؤقت أو اضغط «الطلب جاهز» لتجربة الرنين والاهتزاز وظهور تقييم Google.</p>
         </div>
 
         <div class="two-col-grid">
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 80ms;">
             <span class="kicker-label">رقم الطلب النشط</span>
             <strong class="big-code" id="orderCodeText">ORD-112</strong>
             <div class="timer-display" id="countdownDisplay">01:30</div>
@@ -246,7 +256,7 @@
             </div>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 180ms;">
             <span class="kicker-label">رمز متابعة الطلب (QR)</span>
             <div class="qr-box">
               <canvas id="qrCanvas" width="180" height="180"></canvas>
@@ -258,14 +268,14 @@
 
       <!-- 5. قسم الأختام والولاء -->
       <section id="loyaltySection" class="page-section">
-        <div class="section-header-card">
+        <div class="section-header-card reveal-pop">
           <span class="kicker-label">نظام الولاء الرقمي</span>
           <h2 class="section-headline">بطاقة الأختام والمكافآت</h2>
           <p class="card-text">6 أختام = مشروب أو طبق ضيافة مجاني، مع منع تكرار نفس رقم الفاتورة.</p>
         </div>
 
         <div class="two-col-grid">
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 80ms;">
             <span class="kicker-label">تقدم الأختام</span>
             <strong class="big-code" id="stampsProgressText">2 / 6 أختام</strong>
             <p class="card-text" id="rewardStatusText">المكافأة: مشروب ضيافة مجاني (الرصيد: 120 نقطة)</p>
@@ -283,7 +293,7 @@
             <p class="feedback-msg" id="loyaltyFeedback">أدخل رقم فاتورة جديد لإضافة ختم ونقاط.</p>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 180ms;">
             <span class="kicker-label">سجل الفواتير المسجلة</span>
             <ul id="usedInvoicesList" class="invoice-list">
               <li>INV-100 — +120 نقطة (ختم مسجل)</li>
@@ -294,20 +304,20 @@
 
       <!-- 6. قسم الباقات -->
       <section id="plansSection" class="page-section">
-        <div class="section-header-card">
+        <div class="section-header-card reveal-pop">
           <span class="kicker-label">خطط الاشتراك</span>
           <h2 class="section-headline">باقات مرنة للمطاعم والكافيهات</h2>
           <p class="card-text">تشمل QR الكاونتر والطاولات، التنبيه الصوتي، دعوة تقييم Google، وبطاقة الأختام.</p>
         </div>
 
         <div class="two-col-grid">
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 80ms;">
             <span class="kicker-label">الباقة الشهرية</span>
             <strong class="big-code">مرنة بلا عقد</strong>
             <p class="card-text">تشغيل كامل لنظام الدور والـ QR والأختام لفرع واحد مع دعم فني مباشر.</p>
           </article>
 
-          <article class="clean-card">
+          <article class="clean-card reveal-pop" style="--reveal-delay: 180ms;">
             <span class="kicker-label">الباقة السنوية</span>
             <strong class="big-code">الأوفر سنوياً</strong>
             <p class="card-text">توفير سنوي مع تقارير الأداء وإدارة الصلاحيات وتعدد الشاشات.</p>
@@ -317,7 +327,7 @@
 
       <!-- 7. قسم طلب تجربة -->
       <section id="demoSection" class="page-section">
-        <div class="clean-card narrow-card">
+        <div class="clean-card narrow-card reveal-pop">
           <span class="kicker-label">ابدأ الآن</span>
           <h2 class="section-headline">طلب تجربة للمطعم أو الكافيه</h2>
           <p class="card-text">سجّل بيانات منشأتك لتجهيز نسخة معاينة أو تواصل معنا مباشرة عبر واتساب.</p>
@@ -336,7 +346,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="whatsapp-btn"
-              aria-label="تواصل عبر واتساب على الرقم +967 777271708"
+              aria-label="تواصل عبر واتساب على الرقم 777271708"
             >
               <svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true">
                 <path fill="currentColor" d="M19.11 17.21c-.27-.14-1.61-.79-1.86-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.02-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.55.57.65.21 1.25.18 1.72.11.52-.08 1.61-.66 1.84-1.29.23-.64.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32zM16.05 5.33c-5.89 0-10.67 4.78-10.67 10.67 0 1.88.49 3.71 1.42 5.33L5.3 26.67l5.49-1.44a10.62 10.62 0 0 0 5.26 1.39h.01c5.89 0 10.67-4.78 10.67-10.67 0-2.85-1.11-5.53-3.13-7.55a10.6 10.6 0 0 0-7.55-3.07zm0 19.49h-.01a8.85 8.85 0 0 1-4.51-1.23l-.32-.19-3.26.85.87-3.18-.21-.33a8.84 8.84 0 0 1-1.36-4.74c0-4.89 3.98-8.87 8.87-8.87 2.37 0 4.59.92 6.27 2.6a8.82 8.82 0 0 1 2.59 6.27c0 4.89-3.98 8.82-8.92 8.82z"/>

@@ -1,5 +1,46 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1) القائمة العلوية المنسدلة للأسفل
+  // 1) مراقب الانبثاق عند النزول للأسفل (Scroll Reveal Pop)
+  const revealElements = document.querySelectorAll(".reveal-pop");
+
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -30px 0px"
+    }
+  );
+
+  function refreshRevealsInSection(sectionEl) {
+    if (!sectionEl) return;
+    const targets = sectionEl.querySelectorAll(".reveal-pop");
+    targets.forEach((el) => {
+      el.classList.remove("is-revealed");
+      revealObserver.observe(el);
+    });
+
+    // إظهار العناصر الظاهرة حالياً في الشاشة فوراً
+    requestAnimationFrame(() => {
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 20) {
+          el.classList.add("is-revealed");
+          revealObserver.unobserve(el);
+        }
+      });
+    });
+  }
+
+  revealElements.forEach((el) => revealObserver.observe(el));
+  refreshRevealsInSection(document.querySelector(".page-section.active"));
+
+  // 2) القائمة العلوية المنسدلة للأسفل
   const menuBar = document.querySelector(".floating-menu-bar");
   const openMenuBtn = document.getElementById("openMenuBtn");
   const closeMenuBtn = document.getElementById("closeMenuBtn");
@@ -27,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2) التنقل بين الأقسام وتحديث عدّاد الشرائح
+  // 3) التنقل بين الأقسام وتحديث عدّاد الشرائح
   const navItems = document.querySelectorAll(".nav-item");
   const sections = document.querySelectorAll(".page-section");
   const breadcrumbText = document.getElementById("breadcrumbText");
@@ -52,8 +93,11 @@ document.addEventListener("DOMContentLoaded", () => {
       item.classList.toggle("active", item.getAttribute("data-section") === targetId);
     });
 
+    let activeSec = null;
     sections.forEach((sec) => {
-      sec.classList.toggle("active", sec.id === targetId);
+      const isMatch = sec.id === targetId;
+      sec.classList.toggle("active", isMatch);
+      if (isMatch) activeSec = sec;
     });
 
     if (breadcrumbText) {
@@ -67,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     setDrawerOpen(false);
+    refreshRevealsInSection(activeSec);
   }
 
   navItems.forEach((btn) => {
@@ -84,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3) تسجيل دخول صاحب المطعم
+  // 4) تسجيل دخول صاحب المطعم
   const ownerLoginForm = document.getElementById("ownerLoginForm");
   const loginUsernameInput = document.getElementById("loginUsernameInput");
   const loginPasswordInput = document.getElementById("loginPasswordInput");
@@ -102,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4) تنبيه صوتي واهتزاز عند جاهزية الدور
+  // 5) تنبيه صوتي واهتزاز عند جاهزية الدور
   function playChime() {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -134,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 5) مولد رمز QR محلي على Canvas
+  // 6) مولد رمز QR محلي على Canvas
   const qrCanvas = document.getElementById("qrCanvas");
   const orderCodeText = document.getElementById("orderCodeText");
 
@@ -186,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 6) المؤقت التنازلي للدور وزر الجاهزية وتقييم Google
+  // 7) المؤقت التنازلي للدور وزر الجاهزية وتقييم Google
   let remainingSeconds = 90;
   let timerInterval = null;
   const countdownDisplay = document.getElementById("countdownDisplay");
@@ -252,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTimer();
   drawQrCanvas("ORVEN:ORD-112");
 
-  // 7) نظام الأختام والمكافآت ونقاط الولاء مع منع تكرار الفاتورة
+  // 8) نظام الأختام والمكافآت ونقاط الولاء مع منع تكرار الفاتورة
   const stampsTarget = 6;
   let currentStamps = 2;
   let totalPoints = 120;
@@ -324,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   refreshLoyaltyDisplay();
 
-  // 8) نموذج طلب التجربة
+  // 9) نموذج طلب التجربة
   const demoForm = document.getElementById("demoForm");
   const placeNameInput = document.getElementById("placeNameInput");
   const cityInput = document.getElementById("cityInput");

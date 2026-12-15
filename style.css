@@ -36,6 +36,30 @@ body {
   padding: 20px 16px 48px;
 }
 
+/* حركة الانبثاق عند النزول للأسفل */
+.reveal-pop {
+  opacity: 0;
+  transform: translateY(34px) scale(0.95);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-pop.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* القائمة العلوية المنفصلة التي تنزل للأسفل */
 .floating-menu-bar {
   position: relative;
@@ -201,7 +225,6 @@ body {
   cursor: pointer;
 }
 
-/* شريط المسار السفلي/العلوي الأنيق */
 .status-ribbon {
   display: flex;
   align-items: center;
@@ -225,21 +248,8 @@ body {
 
 .page-section.active {
   display: block;
-  animation: gentleAppear 0.3s ease;
 }
 
-@keyframes gentleAppear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* مسرح العرض الرئيسي (نفس تقسيم الشريحة في الصورة) */
 .presentation-stage {
   background: var(--surface-white);
   border: 1px solid var(--border-subtle);
@@ -295,7 +305,6 @@ body {
   margin-bottom: 18px;
 }
 
-/* إطار المعاينة التفاعلية (بطاقة الطاولة + شاشة الجوال) */
 .stage-visual-col {
   display: flex;
   justify-content: center;
@@ -442,7 +451,6 @@ body {
   font-weight: 600;
 }
 
-/* البطاقات والأقسام */
 .steps-grid,
 .two-col-grid {
   display: grid;
@@ -458,12 +466,19 @@ body {
   padding: 24px 20px;
   margin-bottom: 16px;
   box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.clean-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--olive-gold);
+.compare-box {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.compare-highlight {
+  background: var(--olive-tint);
+  border-color: rgba(154, 132, 86, 0.45);
 }
 
 .step-badge {
