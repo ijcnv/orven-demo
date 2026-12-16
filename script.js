@@ -25,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
       revealObserver.observe(el);
     });
 
-    // إظهار العناصر الظاهرة حالياً في الشاشة فوراً
     requestAnimationFrame(() => {
       targets.forEach((el) => {
         const rect = el.getBoundingClientRect();
@@ -40,36 +39,77 @@ document.addEventListener("DOMContentLoaded", () => {
   revealElements.forEach((el) => revealObserver.observe(el));
   refreshRevealsInSection(document.querySelector(".page-section.active"));
 
-  // 2) القائمة العلوية المنسدلة للأسفل
-  const menuBar = document.querySelector(".floating-menu-bar");
+  // 2) التحكم باللوحة الجانبية الزجاجية 3D عبر زر الثلاث شخوط
   const openMenuBtn = document.getElementById("openMenuBtn");
-  const closeMenuBtn = document.getElementById("closeMenuBtn");
+  const sidebarStage = document.getElementById("sidebarStage");
+  const sideMenu = document.getElementById("sideMenu");
+  const glassBackdrop = document.getElementById("glassBackdrop");
+  const sidebarSearchInput = document.getElementById("sidebarSearchInput");
 
   function setDrawerOpen(isOpen) {
-    if (!menuBar) return;
-    menuBar.classList.toggle("is-open", isOpen);
+    if (!sidebarStage) return;
+    sidebarStage.classList.toggle("open", isOpen);
+    if (glassBackdrop) glassBackdrop.classList.toggle("show", isOpen);
     if (openMenuBtn) {
+      openMenuBtn.classList.toggle("active", isOpen);
       openMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+    if (!isOpen && sideMenu) {
+      sideMenu.style.transform = "rotateX(0deg) rotateY(0deg)";
     }
   }
 
   if (openMenuBtn) {
     openMenuBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const currentlyOpen = menuBar ? menuBar.classList.contains("is-open") : false;
+      e.stopPropagation();
+      const currentlyOpen = sidebarStage ? sidebarStage.classList.contains("open") : false;
       setDrawerOpen(!currentlyOpen);
     });
   }
 
-  if (closeMenuBtn) {
-    closeMenuBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      setDrawerOpen(false);
+  if (glassBackdrop) {
+    glassBackdrop.addEventListener("click", () => setDrawerOpen(false));
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setDrawerOpen(false);
+  });
+
+  // استجابة الإمالة ثلاثية الأبعاد 3D عند تحريك الماوس فوق اللوحة
+  if (sidebarStage && sideMenu) {
+    sidebarStage.addEventListener("mousemove", (e) => {
+      if (!sidebarStage.classList.contains("open")) return;
+      const rect = sideMenu.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateY = ((x - centerX) / centerX) * 7;
+      const rotateX = -((y - centerY) / centerY) * 5;
+
+      sideMenu.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    });
+
+    sidebarStage.addEventListener("mouseleave", () => {
+      sideMenu.style.transform = "rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  // فلترة البحث داخل اللوحة الجانبية
+  const navItems = document.querySelectorAll(".nav-item");
+  if (sidebarSearchInput) {
+    sidebarSearchInput.addEventListener("input", (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      navItems.forEach((item) => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(term) ? "flex" : "none";
+      });
     });
   }
 
   // 3) التنقل بين الأقسام وتحديث عدّاد الشرائح
-  const navItems = document.querySelectorAll(".nav-item");
   const sections = document.querySelectorAll(".page-section");
   const breadcrumbText = document.getElementById("breadcrumbText");
   const slideCounterText = document.getElementById("slideCounterText");
@@ -87,7 +127,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const matchingNav = Array.from(navItems).find(
       (item) => item.getAttribute("data-section") === targetId
     );
-    const label = customLabel || (matchingNav ? matchingNav.textContent.trim() : "كيف يعمل النظام");
+    const label =
+      customLabel ||
+      (matchingNav ? matchingNav.getAttribute("data-label") : "كيف يعمل النظام");
 
     navItems.forEach((item) => {
       item.classList.toggle("active", item.getAttribute("data-section") === targetId);
@@ -117,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
   navItems.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetId = btn.getAttribute("data-section");
-      const label = btn.textContent.trim();
+      const label = btn.getAttribute("data-label");
       navigateToSection(targetId, label);
     });
   });
