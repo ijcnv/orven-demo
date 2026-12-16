@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORVEN — متابعة طلبك المباشر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #ffffff 0%, #f1f5f9 100%);
+      min-height: 100vh;
+    }
+    .app-container {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-white);
+      padding: 12px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: blinkDot 1.2s infinite;
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* حلقة التقدم الدائرية للعدّاد */
+    .ring-wrapper {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .progress-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .ring-bg {
+      fill: none;
+      stroke: var(--surface-muted);
+      stroke-width: 10;
+    }
+    .ring-fill {
+      fill: none;
+      stroke: var(--gold-primary);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 565.48;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.8s linear, stroke 0.4s ease;
+    }
+    .sim-card.is-ready .ring-fill {
+      stroke: var(--emerald);
+    }
+    .ring-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ring-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    /* بطاقة الولاء الفاخرة (Apple Wallet Style) */
+    .wallet-card {
+      background: linear-gradient(135deg, #11141a 0%, #1e2533 65%, #2b2418 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 40px -12px rgba(17, 20, 26, 0.35);
+      border: 1px solid rgba(212, 166, 86, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .wallet-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(212, 166, 86, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .wallet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .wallet-title {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .wallet-badge {
+      background: rgba(212, 166, 86, 0.16);
+      border: 1px solid rgba(212, 166, 86, 0.4);
+      color: var(--gold-bright);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .wallet-card .stamp-circle {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .wallet-card .stamp-circle.is-stamped {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
+      border-color: #ffffff;
+      color: var(--dark-obsidian);
+    }
+    .wallet-input {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+    }
+    .wallet-input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-container">
+    <!-- شريط علوي يشبه التطبيقات -->
+    <header class="app-topbar">
+      <div class="brand-strip">
+        <span class="brand-emblem" style="width: 36px; height: 36px; font-size: 1rem;">❖</span>
+        <strong class="brand-name" id="guestRestaurantTitle" style="font-size: 1.15rem;">ORVEN</strong>
+      </div>
+      <span class="live-indicator"><span class="live-dot"></span> متصل مباشر</span>
+    </header>
+
+    <!-- بطاقة متابعة الطلب بحلقة تقدم دائرية -->
+    <section id="guestOrderCard" class="clean-card sim-card" style="padding: 26px 20px;">
+      <div class="sim-header">
+        <span class="kicker-label" style="margin:0;">تذكرة الطلب</span>
+        <span class="status-pill" id="guestStatusBadge">قيد التحضير</span>
+      </div>
+
+      <strong class="big-code" id="guestOrderCode" style="font-size: 2.1rem; margin-top: 4px;">ORD-101</strong>
+
+      <div class="ring-wrapper">
+        <svg class="progress-svg" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+          <circle id="timerRingFill" class="ring-fill" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-label">الوقت المتبقي</span>
+          <div class="timer-display" id="guestTimerDisplay" style="font-size: 2.3rem; margin: 2px 0;">05:00</div>
+        </div>
+      </div>
+
+      <p class="card-text center-text" id="guestStatusMsg">اجلس براحتك؛ سيرن ويهتز جوالك فور جاهزية الطلب.</p>
+
+      <div class="btn-row">
+        <button type="button" id="enableSoundBtn" class="btn-olive full-btn">🔔 تفعيل التنبيه الصوتي والاهتزاز</button>
+      </div>
+
+      <div id="guestReviewSection" class="review-box is-hidden">
+        <p class="review-title" style="font-size: 1.05rem;">🎉 طلبك جاهز الآن على الكاونتر!</p>
+        <a
+          id="guestGoogleReviewBtn"
+          href="https://www.google.com/maps/search/?api=1&query=Sanaa+Restaurant"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary full-btn"
+        >
+          ★ قيّم تجربتك على Google
+        </a>
+      </div>
+    </section>
+
+    <!-- بطاقة الولاء الفاخرة بتصميم المحفظة الرقمية -->
+    <section class="wallet-card">
+      <div class="wallet-header">
+        <span class="wallet-title">بطاقة ولاء الضيف VIP</span>
+        <span class="wallet-badge" id="guestStampsCount">2 / 6 أختام</span>
+      </div>
+      <p style="font-size: 0.86rem; color: #cbd5e1;" id="guestRewardDesc">
+        اجمع 6 أختام واحصل على مشروب أو طبق ضيافة مجاني.
+      </p>
+
+      <div id="guestStampsGrid" class="stamps-visual-grid"></div>
+
+      <form id="guestStampForm" class="form-stack">
+        <input type="text" id="guestInvoiceInput" class="field-input wallet-input" placeholder="أدخل رقم الفاتورة لإضافة ختمك" required />
+        <button type="submit" class="btn-olive full-btn">إضافة ختم الفاتورة +</button>
+      </form>
+      <p class="feedback-msg center-text" id="guestLoyaltyMsg" style="color: var(--gold-bright);"></p>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const settings = await ORVEN_CLOUD.getSettings();
+      document.getElementById("guestRestaurantTitle").textContent = settings.restaurantName;
+      document.getElementById("guestGoogleReviewBtn").href = settings.googleReviewUrl;
+      document.getElementById("guestRewardDesc").textContent =
+        `اجمع ${settings.stampsTarget} أختام واحصل على: ${settings.rewardTitle}.`;
+
+      const params = new URLSearchParams(window.location.search);
+      const orderCode = (params.get("order") || "ORD-101").toUpperCase();
+      document.getElementById("guestOrderCode").textContent = orderCode;
+
+      const guestOrderCard = document.getElementById("guestOrderCard");
+      const guestStatusBadge = document.getElementById("guestStatusBadge");
+      const guestTimerDisplay = document.getElementById("guestTimerDisplay");
+      const guestStatusMsg = document.getElementById("guestStatusMsg");
+      const guestReviewSection = document.getElementById("guestReviewSection");
+      const timerRingFill = document.getElementById("timerRingFill");
+      const CIRCUMFERENCE = 565.48;
+
+      let alertedAlready = false;
+      let activeOrderData = null;
+
+      function triggerGuestAlert() {
+        if (alertedAlready) return;
+        alertedAlready = true;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          [659.25, 987.77, 1318.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = freq;
+            const t = ctx.currentTime + idx * 0.2;
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.exponentialRampToValueAtTime(0.25, t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.42);
+          });
+          if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 400]);
+        } catch (_) {}
+      }
+
+      document.getElementById("enableSoundBtn").addEventListener("click", (e) => {
+        e.target.textContent = "✓ التنبيه الصوتي مفعّل وجاهز";
+        e.target.className = "btn-secondary full-btn";
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          ctx.resume();
+        } catch (_) {}
+      });
+
+      function updateOrderUI() {
+        if (!activeOrderData) return;
+
+        if (activeOrderData.status === "ready") {
+          guestOrderCard.classList.add("is-ready");
+          guestStatusBadge.textContent = "جاهز للاستلام ✓";
+          guestTimerDisplay.textContent = "00:00";
+          timerRingFill.style.strokeDashoffset = "0";
+          guestStatusMsg.textContent = "تفضل باستلام طلبك من الكاونتر الآن!";
+          guestReviewSection.classList.remove("is-hidden");
+          triggerGuestAlert();
+          return;
+        }
+
+        if (activeOrderData.endTime) {
+          const totalDuration = activeOrderData.createdAt
+            ? Math.max(60, Math.floor((activeOrderData.endTime - activeOrderData.createdAt) / 1000))
+            : 300;
+          const diff = Math.max(0, Math.floor((activeOrderData.endTime - Date.now()) / 1000));
+          const m = String(Math.floor(diff / 60)).padStart(2, "0");
+          const s = String(diff % 60).padStart(2, "0");
+          guestTimerDisplay.textContent = `${m}:${s}`;
+
+          const ratio = Math.min(1, diff / totalDuration);
+          timerRingFill.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - ratio));
+        }
+      }
+
+      ORVEN_CLOUD.subscribeSingleOrder(orderCode, (orderData) => {
+        activeOrderData = orderData;
+        updateOrderUI();
+      });
+
+      setInterval(updateOrderUI, 1000);
+
+      const targetStamps = settings.stampsTarget || 6;
+      let stamps = parseInt(localStorage.getItem("orven_guest_stamps") || "2", 10);
+
+      const grid = document.getElementById("guestStampsGrid");
+      const countText = document.getElementById("guestStampsCount");
+      const msgText = document.getElementById("guestLoyaltyMsg");
+
+      function renderStamps() {
+        grid.innerHTML = "";
+        grid.style.gridTemplateColumns = `repeat(${Math.min(targetStamps, 6)}, 1fr)`;
+        for (let i = 1; i <= targetStamps; i++) {
+          const el = document.createElement("div");
+          el.className = "stamp-circle" + (i <= stamps ? " is-stamped" : "");
+          el.textContent = i <= stamps ? "★" : i;
+          grid.appendChild(el);
+        }
+        countText.textContent = `${stamps} / ${targetStamps} أختام`;
+      }
+
+      renderStamps();
+
+      document.getElementById("guestStampForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const inv = document.getElementById("guestInvoiceInput").value.trim().toUpperCase();
+        if (!inv) return;
+
+        const result = await ORVEN_CLOUD.claimInvoice(inv);
+        if (!result.ok) {
+          msgText.textContent = `⚠️ الفاتورة (${inv}) مسجلة مسبقاً ولا يمكن تكرارها.`;
+          return;
+        }
+
+        stamps = stamps >= targetStamps ? 1 : stamps + 1;
+        localStorage.setItem("orven_guest_stamps", String(stamps));
+        renderStamps();
+        msgText.textContent =
+          stamps === targetStamps
+            ? `🎉 مبروك! اكتملت أختامك واستحققت: ${settings.rewardTitle}`
+            : `✓ تمت إضافة ختم الفاتورة (${inv}) بنجاح!`;
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>

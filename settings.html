@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORVEN — إعدادات صاحب المطعم والربط السحابي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- مكتبات Firebase اختيارية للربط السحابي -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-strip">
+        <span class="brand-emblem">❖</span>
+        <div class="brand-titles">
+          <strong class="brand-name">ORVEN Admin</strong>
+          <span class="brand-sub">لوحة إعدادات صاحب المطعم</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn-secondary btn-sm">لوحة الكاشير</a>
+        <a href="index.html" class="btn-primary btn-sm">الرئيسية</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container narrow-container" style="padding: 36px 20px 64px;">
+    <div class="clean-card">
+      <div class="sim-header">
+        <span class="kicker-label">تخصيص هوية الفرع</span>
+        <span class="status-pill" id="connectionModeBadge">وضع التشغيل المحلي</span>
+      </div>
+      <h1 class="section-headline" style="font-size: 1.6rem;">إعدادات المطعم ونظام الولاء</h1>
+      <p class="card-text">تُطبّق هذه الإعدادات تلقائياً على شاشة الزبون (order.html) ولوحة الكاشير.</p>
+
+      <form id="restaurantSettingsForm" class="form-stack">
+        <label class="kicker-label" style="margin-bottom: -6px;">اسم المطعم أو الكافيه</label>
+        <input type="text" id="setRestaurantName" class="field-input" placeholder="مثال: مطعم وكافيه الديوان" required />
+
+        <label class="kicker-label" style="margin-bottom: -6px;">رابط تقييم المطعم على خرائط Google</label>
+        <input type="url" id="setGoogleUrl" class="field-input" placeholder="https://g.page/r/..." required />
+
+        <label class="kicker-label" style="margin-bottom: -6px;">عدد الأختام المطلوبة للحصول على المكافأة</label>
+        <select id="setStampsTarget" class="field-input">
+          <option value="4">4 أختام</option>
+          <option value="5">5 أختام</option>
+          <option value="6" selected>6 أختام</option>
+          <option value="8">8 أختام</option>
+          <option value="10">10 أختام</option>
+        </select>
+
+        <label class="kicker-label" style="margin-bottom: -6px;">وصف المكافأة للزبون</label>
+        <input type="text" id="setRewardTitle" class="field-input" placeholder="مثال: قهوة مختصة أو وجبة مجانية" required />
+
+        <button type="submit" class="btn-primary full-btn" style="margin-top: 8px;">💾 حفظ وتطبيق الإعدادات</button>
+      </form>
+
+      <p class="feedback-msg center-text" id="settingsSaveFeedback"></p>
+    </div>
+
+    <div class="clean-card" style="margin-top: 18px;">
+      <span class="kicker-label">دليل الربط السحابي (Firebase)</span>
+      <h2 class="card-title">كيف تجعل النظام يعمل بين أجهزة مختلفة عبر الإنترنت؟</h2>
+      <ol class="clean-list" style="padding-right: 18px; list-style: decimal;">
+        <li>ادخل إلى موقع <strong>console.firebase.google.com</strong> وأنشئ مشروعاً مجانياً.</li>
+        <li>فعّل خدمة <strong>Firestore Database</strong> واختر وضع البدء (Test Mode).</li>
+        <li>انسخ بيانات إعدادات الويب (apiKey, projectId...) وضعها داخل ملف <strong>firebase-config.js</strong>.</li>
+        <li>غيّر قيمة <strong>enabled: false</strong> إلى <strong>enabled: true</strong>، وسيعمل التنبيه الفوري بين الكاشير وهواتف الزبائن فوراً.</li>
+      </ol>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const badge = document.getElementById("connectionModeBadge");
+      if (ORVEN_CLOUD.isCloudEnabled) {
+        badge.textContent = "متصل بالسحابة (Firebase) ✓";
+        badge.style.background = "var(--success-tint)";
+        badge.style.color = "var(--success-green)";
+      }
+
+      const current = await ORVEN_CLOUD.getSettings();
+      document.getElementById("setRestaurantName").value = current.restaurantName;
+      document.getElementById("setGoogleUrl").value = current.googleReviewUrl;
+      document.getElementById("setStampsTarget").value = String(current.stampsTarget);
+      document.getElementById("setRewardTitle").value = current.rewardTitle;
+
+      document.getElementById("restaurantSettingsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const feedback = document.getElementById("settingsSaveFeedback");
+        feedback.textContent = "جاري الحفظ...";
+
+        await ORVEN_CLOUD.saveSettings({
+          restaurantName: document.getElementById("setRestaurantName").value.trim(),
+          googleReviewUrl: document.getElementById("setGoogleUrl").value.trim(),
+          stampsTarget: parseInt(document.getElementById("setStampsTarget").value, 10) || 6,
+          rewardTitle: document.getElementById("setRewardTitle").value.trim()
+        });
+
+        feedback.textContent = "✓ تم حفظ الإعدادات وتحديث شاشات الكاشير والضيوف بنجاح!";
+      });
+    });
+  </script>
+</body>
+</html>

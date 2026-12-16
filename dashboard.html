@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORVEN POS — لوحة تحكم الكاشير والمطبخ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js" defer></script>
+  <script src="firebase-config.js" defer></script>
+  <style>
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .stat-tile {
+      background: var(--surface-white);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-tile.dark-tile {
+      background: linear-gradient(135deg, var(--dark-obsidian) 0%, var(--dark-card) 100%);
+      color: #ffffff;
+      border-color: var(--gold-primary);
+    }
+    .stat-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+    .dark-tile .stat-label {
+      color: var(--ink-light);
+    }
+    .stat-num {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      padding: 22px 0 64px;
+    }
+    .orders-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+      align-content: start;
+    }
+    .order-ticket {
+      background: var(--surface-white);
+      border: 1.5px solid var(--border-light);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.25s ease;
+    }
+    .order-ticket.is-ready {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
+    }
+    .ticket-num {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--ink-main);
+    }
+    .ticket-timer {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 900;
+      text-align: center;
+      color: var(--gold-primary);
+      background: var(--surface-muted);
+      border-radius: 14px;
+      padding: 8px;
+    }
+    .order-ticket.is-ready .ticket-timer {
+      color: var(--emerald);
+      background: #ffffff;
+    }
+    .ticket-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .qr-modal-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .dash-grid, .stats-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-strip">
+        <span class="brand-emblem">❖</span>
+        <div class="brand-titles">
+          <strong class="brand-name" id="dashBrandName">ORVEN POS</strong>
+          <span class="brand-sub">لوحة تشغيل الكاشير والمطبخ</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="settings.html" class="btn-secondary btn-sm">⚙ الإعدادات</a>
+        <a href="order.html?order=ORD-101" target="_blank" class="btn-primary btn-sm">شاشة الضيف ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- شريط الإحصائيات الحية -->
+    <section class="stats-bar">
+      <div class="stat-tile dark-tile">
+        <span class="stat-label">إجمالي الطلبات النشطة</span>
+        <strong class="stat-num" id="statTotalCount" style="color: var(--gold-bright);">0</strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">قيد التحضير الآن</span>
+        <strong class="stat-num" id="statPrepCount" style="color: var(--gold-primary);">0</strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">جاهزة للاستلام</span>
+        <strong class="stat-num" id="statReadyCount" style="color: var(--emerald);">0</strong>
+      </div>
+    </section>
+
+    <main class="dash-grid">
+      <aside class="clean-card" style="height: fit-content;">
+        <span class="kicker-label">إصدار دور جديد</span>
+        <h2 class="card-title">إضافة طلب للزبون</h2>
+        <p class="card-text">أنشئ رقماً للطلب وأظهر رمز الـ QR للزبون ليمسحه بكاميرته.</p>
+
+        <form id="newOrderForm" class="form-stack">
+          <input type="text" id="customOrderNumber" class="field-input" placeholder="رقم الطلب (تلقائي إذا ترك فارغاً)" />
+          <input type="text" id="customerNoteInput" class="field-input" placeholder="ملاحظة / طاولة (مثال: طاولة 4 - سفري)" />
+          <select id="prepMinutesSelect" class="field-input">
+            <option value="2">مدة التحضير: دقيقتان (02:00)</option>
+            <option value="5" selected>مدة التحضير: 5 دقائق (05:00)</option>
+            <option value="10">مدة التحضير: 10 دقائق (10:00)</option>
+            <option value="15">مدة التحضير: 15 دقيقة (15:00)</option>
+          </select>
+          <button type="submit" class="btn-primary full-btn">+ إنشاء الطلب وعرض QR</button>
+        </form>
+      </aside>
+
+      <section>
+        <div id="ordersBoard" class="orders-board"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- نافذة عرض QR للزبون -->
+  <div id="qrPopupModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box qr-modal-box">
+      <button type="button" id="closeQrModalBtn" class="modal-close">✕</button>
+      <span class="kicker-label">امسح الكود بكاميرا جوالك</span>
+      <h3 id="modalOrderTitle" class="big-code">ORD-101</h3>
+      <div id="modalQrBox" class="qr-box"></div>
+      <a id="directOpenOrderLink" href="order.html" target="_blank" class="btn-olive full-btn">فتح صفحة الضيف مباشرة ↗</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const settings = await ORVEN_CLOUD.getSettings();
+      document.getElementById("dashBrandName").textContent = settings.restaurantName;
+
+      let orderCounter = parseInt(localStorage.getItem("orven_counter") || "101", 10);
+      let latestOrders = [];
+
+      const ordersBoard = document.getElementById("ordersBoard");
+      const statTotalCount = document.getElementById("statTotalCount");
+      const statPrepCount = document.getElementById("statPrepCount");
+      const statReadyCount = document.getElementById("statReadyCount");
+      const qrPopupModal = document.getElementById("qrPopupModal");
+      const modalQrBox = document.getElementById("modalQrBox");
+      const modalOrderTitle = document.getElementById("modalOrderTitle");
+      const directOpenOrderLink = document.getElementById("directOpenOrderLink");
+
+      function showOrderQr(order) {
+        modalOrderTitle.textContent = order.code;
+        const targetUrl = new URL("order.html", window.location.href);
+        targetUrl.searchParams.set("order", order.code);
+
+        directOpenOrderLink.href = targetUrl.href;
+        modalQrBox.innerHTML = "";
+        if (typeof QRCode !== "undefined") {
+          new QRCode(modalQrBox, {
+            text: targetUrl.href,
+            width: 195,
+            height: 195,
+            colorDark: "#0f172a",
+            colorLight: "#ffffff"
+          });
+        }
+        qrPopupModal.classList.add("is-open");
+      }
+
+      document.getElementById("closeQrModalBtn").addEventListener("click", () => {
+        qrPopupModal.classList.remove("is-open");
+      });
+
+      function formatRemaining(endTime) {
+        const diff = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+        const m = String(Math.floor(diff / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function renderBoard() {
+        const readyOrders = latestOrders.filter((o) => o.status === "ready").length;
+        const prepOrders = latestOrders.length - readyOrders;
+
+        statTotalCount.textContent = String(latestOrders.length);
+        statPrepCount.textContent = String(prepOrders);
+        statReadyCount.textContent = String(readyOrders);
+
+        ordersBoard.innerHTML = "";
+
+        if (latestOrders.length === 0) {
+          ordersBoard.innerHTML = `<div class="clean-card center-text" style="grid-column: 1/-1; padding: 48px 20px;">لا توجد طلبات نشطة حالياً. أضف أول طلب من القائمة الجانبية.</div>`;
+          return;
+        }
+
+        latestOrders.forEach((order) => {
+          const isReady = order.status === "ready";
+          const card = document.createElement("article");
+          card.className = "order-ticket" + (isReady ? " is-ready" : "");
+          card.innerHTML = `
+            <div class="ticket-top">
+              <strong class="ticket-num">${order.code}</strong>
+              <span class="status-pill">${isReady ? "جاهز ✓" : "قيد التحضير"}</span>
+            </div>
+            <div style="font-size:0.88rem; font-weight:500; color:var(--ink-body);">${order.note || "طلب كاونتر"}</div>
+            <div class="ticket-timer">${isReady ? "00:00" : formatRemaining(order.endTime)}</div>
+            <div class="ticket-actions">
+              <button type="button" class="btn-olive btn-sm" data-action="ready" data-id="${order.code}">🔔 جاهز</button>
+              <button type="button" class="btn-secondary btn-sm" data-action="qr" data-id="${order.code}">عرض QR</button>
+              <button type="button" class="btn-secondary btn-sm" style="grid-column:1/-1;" data-action="delete" data-id="${order.code}">تسليم وإنهاء</button>
+            </div>
+          `;
+          ordersBoard.appendChild(card);
+        });
+      }
+
+      ORVEN_CLOUD.subscribeAllOrders((orders) => {
+        latestOrders = orders;
+        renderBoard();
+      });
+
+      setInterval(renderBoard, 1000);
+
+      document.getElementById("newOrderForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const customNum = document.getElementById("customOrderNumber").value.trim().toUpperCase();
+        const note = document.getElementById("customerNoteInput").value.trim();
+        const mins = parseInt(document.getElementById("prepMinutesSelect").value, 10) || 5;
+
+        const code = customNum || `ORD-${orderCounter++}`;
+        localStorage.setItem("orven_counter", String(orderCounter));
+
+        const newOrder = {
+          code,
+          note,
+          status: "preparing",
+          createdAt: Date.now(),
+          endTime: Date.now() + mins * 60 * 1000
+        };
+
+        await ORVEN_CLOUD.upsertOrder(newOrder);
+        showOrderQr(newOrder);
+        e.target.reset();
+      });
+
+      ordersBoard.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const code = btn.getAttribute("data-id");
+
+        if (action === "ready") {
+          await ORVEN_CLOUD.markOrderReady(code);
+        } else if (action === "qr") {
+          const found = latestOrders.find((o) => o.code === code);
+          if (found) showOrderQr(found);
+        } else if (action === "delete") {
+          await ORVEN_CLOUD.deleteOrder(code);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
